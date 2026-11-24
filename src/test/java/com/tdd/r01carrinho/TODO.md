@@ -1,0 +1,25 @@
+-Carrinho vazio tem total 0
+-um produto com quantidade 1 tem total igual ao preço
+-um produto com quantidade 3 tem o total iguala a preco x3
+-dois produtos diferentes tem total somado
+-Adicionar 2 SKUs iguais soma a quantidade
+-Remover SKU que não está no carrinho retorna exceção
+-Remover um produto do carrinho retira todas as quantidades
+-Preço negativo retorna exceção
+-Quantidade do produto negativo lança exceção
+-Leve 3 pague 2 com 2 unidades não aplica desconto
+-Leve 3 pague 2 com 4 unidades de 5 dá 15
+-Leve 3 pague 2 com 7 unidades de 2 dá 10
+-% de desconto negativo retorna exceção
+-% de desconto 101% lança exceção
+-carrinho com SKU de 120 e % de desconto no SKU de 50% não aplica desconto fixo
+-carrinho com SKU de 110 sem desconto aplica desconto fixo de 10 reais
+-10% em um SKU de R$50,00 da R$45,00
+-Subtotal de 99,99 e totoak 99,99. Não aplica o desconto
+-Subtotal de 100, total de 90. Aplica, porque o enunciado diz > ou igual
+-Subtotal de 150 total 140, aplica.
+-Promoção de 10 e de 20 para o mesmo SKU vale a de 20
+-carrinho com total de 5,00 com desconto fixo de 10,00 dá total de 0
+-quantidade 0 lança exceção
+-10,135 é arredondado para 10,14
+-10,125 é arredondado para 10,12

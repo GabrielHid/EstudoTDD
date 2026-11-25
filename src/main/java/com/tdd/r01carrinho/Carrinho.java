@@ -22,10 +22,6 @@ public class Carrinho {
     }
 
     public void adicionarProduto(Produto produto, int quantidade){
-        if(this.produtos.containsKey(produto)){
-            this.produtos.put(produto, this.produtos.get(produto) + quantidade);
-        }else{
-            this.produtos.put(produto, quantidade);
-        }
+        produtos.merge(produto, quantidade, Integer::sum);
     }
 }

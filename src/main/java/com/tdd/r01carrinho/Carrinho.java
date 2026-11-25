@@ -6,17 +6,15 @@ import java.util.Map;
 
 public class Carrinho {
 
-    HashMap<Produto, Integer> produtos = new HashMap<>();
+    private final Map<Produto, Integer> produtos = new HashMap<>();
 
     public BigDecimal total(){
         BigDecimal total = new BigDecimal("0.00");
-        if(produtos.isEmpty())
-            return total;
 
-        for(Map.Entry<Produto, Integer> produto : produtos.entrySet()){
-            BigDecimal subtotal =  produto.getKey()
-                                            .getPrecoUnitario()
-                                            .multiply(BigDecimal.valueOf(produto.getValue()));
+        for(Map.Entry<Produto, Integer> item : produtos.entrySet()){
+            BigDecimal subtotal =  item.getKey()
+                                            .precoUnitario()
+                                            .multiply(BigDecimal.valueOf(item.getValue()));
             total = total.add(subtotal);
         }
 

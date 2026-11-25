@@ -42,5 +42,15 @@ public class CarrinhoTest {
         Assertions.assertThat(carrinho.total()).isEqualByComparingTo("153.33");
     }
 
+    @Test
+    void doisSkusIguaisSomaAQuantidadeDoProduto(){
+        Produto produto = new Produto("PRDTST-003", "Produto Teste3", new BigDecimal("54.33"));
+        Produto produto2  = new Produto("PRDTST-003", "Produto Teste3", new BigDecimal("54.33"));
+        Carrinho carrinho = new Carrinho();
+        carrinho.adicionarProduto(produto, 2);
+        carrinho.adicionarProduto(produto2, 3);
+        Assertions.assertThat(carrinho.total()).isEqualByComparingTo("271.65");
+    }
+
 
 }

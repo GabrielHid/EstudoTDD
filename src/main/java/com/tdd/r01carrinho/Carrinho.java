@@ -22,6 +22,10 @@ public class Carrinho {
     }
 
     public void adicionarProduto(Produto produto, int quantidade){
-        this.produtos.put(produto, quantidade);
+        if(this.produtos.containsKey(produto)){
+            this.produtos.put(produto, this.produtos.get(produto) + quantidade);
+        }else{
+            this.produtos.put(produto, quantidade);
+        }
     }
 }

@@ -32,5 +32,15 @@ public class CarrinhoTest {
         Assertions.assertThat(carrinho.total()).isEqualByComparingTo("39.75");
     }
 
+    @Test
+    void doisProdutosDiferentesTemTotalSomado(){
+        Produto produto = new Produto("PRDTST-003", "Produto Teste3", new BigDecimal("54.33"));
+        Produto produto2 = new Produto("PRDTST-004", "Produto Teste4", new BigDecimal("99.00"));
+        Carrinho carrinho = new Carrinho();
+        carrinho.adicionarProduto(produto, 1);
+        carrinho.adicionarProduto(produto2, 1);
+        Assertions.assertThat(carrinho.total()).isEqualByComparingTo("153.33");
+    }
+
 
 }

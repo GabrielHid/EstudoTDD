@@ -1,7 +1,7 @@
 -Carrinho vazio tem total 0 - OK
 -um produto com quantidade 1 tem total igual ao preço - OK
 -um produto com quantidade 3 tem o total iguala a preco x3 - OK
--dois produtos diferentes tem total somado
+-dois produtos diferentes tem total somado - OK
 -Adicionar 2 SKUs iguais soma a quantidade
 -Remover SKU que não está no carrinho retorna exceção
 -Remover um produto do carrinho retira todas as quantidades

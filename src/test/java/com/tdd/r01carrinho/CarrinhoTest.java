@@ -2,15 +2,28 @@ package com.tdd.r01carrinho;
 
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestTemplate;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+
 public class CarrinhoTest {
 
     @Test
-    public void givenCarrinhoVazioThenTotalZero(){
+    void carrinhoVazioTemTotalZero(){
         Carrinho carrinho = new Carrinho();
         BigDecimal total = carrinho.total();
         Assertions.assertThat(total).isEqualByComparingTo("0.00");
     }
+
+    @Test
+    void produtoComQuantidadeUmTemTotalIgualAoPreco(){
+        Produto produto = new Produto("PRDTST-001", "Produto Teste", new BigDecimal("10.50"));
+        Carrinho carrinho = new Carrinho();
+        carrinho.adicionarProduto(produto, 1);
+        Assertions.assertThat(carrinho.total()).isEqualByComparingTo("10.50");
+    }
+
+
 
 }

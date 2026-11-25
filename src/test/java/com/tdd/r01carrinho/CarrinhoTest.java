@@ -24,6 +24,13 @@ public class CarrinhoTest {
         Assertions.assertThat(carrinho.total()).isEqualByComparingTo("10.50");
     }
 
+    @Test
+    void  produtoComQuantidadeTresTemTotalIgualAoPrecoVezesTres(){
+        Produto produto = new Produto("PRDTST-002", "Produto Teste2", new BigDecimal("13.25"));
+        Carrinho carrinho = new Carrinho();
+        carrinho.adicionarProduto(produto, 3);
+        Assertions.assertThat(carrinho.total()).isEqualByComparingTo("39.75");
+    }
 
 
 }

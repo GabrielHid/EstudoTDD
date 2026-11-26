@@ -94,4 +94,15 @@ public class CarrinhoTest {
         carrinho.removerProduto(removido.sku());
         assertThat(carrinho.total()).isEqualByComparingTo("50.00");
     }
+
+    @Test
+    void removerProdutoQueNaoEstaNoCarrinhoLancaExcecao(){
+        Produto produto = produto("PRDTST-001", "20.00");
+
+        carrinho.adicionarProduto(produto, 3);
+
+        assertThatThrownBy(() -> carrinho.removerProduto("inexistente"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Produto não existe no carrinho");
+    }
 }

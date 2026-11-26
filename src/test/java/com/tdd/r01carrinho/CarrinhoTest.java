@@ -74,5 +74,12 @@ public class CarrinhoTest {
                 .hasMessage("Quantidade deve ser maior que zero");
     }
 
+    @Test
+    void quantidadeNegativaLancaExcecao(){
+        Produto produto = produto("PRDTST-001", "10.25");
 
+        assertThatThrownBy(() -> carrinho.adicionarProduto(produto, -3))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Quantidade deve ser maior que zero");
+    }
 }

@@ -22,8 +22,9 @@ public class Carrinho {
     }
 
     public void adicionarProduto(Produto produto, int quantidade){
-        if (quantidade <= 0)
-                throw new IllegalArgumentException("Quantidade deve ser maior que zero");
+        if (quantidade <= 0){
+            throw new IllegalArgumentException("Quantidade deve ser maior que zero");
+        }
 
         produtos.merge(produto, quantidade, Integer::sum);
     }

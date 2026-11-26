@@ -7,6 +7,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
 
 public class CarrinhoTest {
 
@@ -60,6 +63,15 @@ public class CarrinhoTest {
         carrinho.adicionarProduto(produto2, 3);
 
         assertThat(carrinho.total()).isEqualByComparingTo("271.65");
+    }
+
+    @Test
+    void quantidadeZeroLancaExcecao(){
+        Produto produto = produto("PRDTST", "10.25");
+
+        assertThatThrownBy(() -> carrinho.adicionarProduto(produto, 0))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Quantidade deve ser maior que zero");
     }
 
 

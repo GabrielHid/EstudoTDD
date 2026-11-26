@@ -3,8 +3,8 @@
 -um produto com quantidade 3 tem o total iguala a preco x3 - OK
 -dois produtos diferentes tem total somado - OK
 -Adicionar 2 SKUs iguais soma a quantidade - OK
--quantidade igual a 0 lança exceção 
--quantidade menor que 0 lança exceção 
+-quantidade igual a 0 lança exceção - OK
+-quantidade menor que 0 lança exceção - OK
 -Remover SKU que não está no carrinho retorna exceção
 -Remover um produto do carrinho retira todas as quantidades
 -Preço negativo retorna exceção

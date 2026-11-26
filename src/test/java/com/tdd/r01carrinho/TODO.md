@@ -2,7 +2,9 @@
 -um produto com quantidade 1 tem total igual ao preço - OK
 -um produto com quantidade 3 tem o total iguala a preco x3 - OK
 -dois produtos diferentes tem total somado - OK
--Adicionar 2 SKUs iguais soma a quantidade 
+-Adicionar 2 SKUs iguais soma a quantidade - OK
+-quantidade igual a 0 lança exceção 
+-quantidade menor que 0 lança exceção 
 -Remover SKU que não está no carrinho retorna exceção
 -Remover um produto do carrinho retira todas as quantidades
 -Preço negativo retorna exceção
@@ -20,6 +22,5 @@
 -Subtotal de 150 total 140, aplica.
 -Promoção de 10 e de 20 para o mesmo SKU vale a de 20
 -carrinho com total de 5,00 com desconto fixo de 10,00 dá total de 0
--quantidade 0 lança exceção
 -10,135 é arredondado para 10,14
 -10,125 é arredondado para 10,12

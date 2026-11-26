@@ -82,4 +82,16 @@ public class CarrinhoTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Quantidade deve ser maior que zero");
     }
+
+    @Test
+    void removerUmProdutoDoCarrinhoRetiraTodasAsQuantidades(){
+        Produto removido = produto("PRDTST-001", "20.00");
+        Produto mantido = produto("PRDTST-002", "25.00");
+
+        carrinho.adicionarProduto(removido, 3);
+        carrinho.adicionarProduto(mantido, 2);
+
+        carrinho.removerProduto(removido.sku());
+        assertThat(carrinho.total()).isEqualByComparingTo("50.00");
+    }
 }

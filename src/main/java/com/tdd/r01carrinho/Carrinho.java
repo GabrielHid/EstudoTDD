@@ -28,4 +28,8 @@ public class Carrinho {
 
         produtos.merge(produto, quantidade, Integer::sum);
     }
+
+    public void removerProduto(String sku){
+        produtos.keySet().removeIf(produto -> produto.sku().equals(sku));
+    }
 }

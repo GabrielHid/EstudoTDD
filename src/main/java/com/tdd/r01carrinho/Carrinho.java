@@ -30,6 +30,10 @@ public class Carrinho {
     }
 
     public void removerProduto(String sku){
-        produtos.keySet().removeIf(produto -> produto.sku().equals(sku));
+        boolean removeu = produtos.keySet().removeIf(produto -> produto.sku().equals(sku));
+
+        if(!removeu){
+            throw new IllegalArgumentException("Produto não existe no carrinho");
+        }
     }
 }

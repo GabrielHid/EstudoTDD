@@ -105,4 +105,15 @@ public class CarrinhoTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Produto não existe no carrinho");
     }
+
+    @Test
+    void LeveTresPagueDoisComDoisProdutosNaoAplicaDesconto(){
+        Produto produto = produto("PRDTST-001", "20.00");
+        Produto produto2 = produto("PRDTST-002", "30.00");
+
+        carrinho.adicionarProduto(produto, 1);
+        carrinho.adicionarProduto(produto2, 1);
+
+        assertThat(carrinho.total()).isEqualByComparingTo("50.00");
+    }
 }

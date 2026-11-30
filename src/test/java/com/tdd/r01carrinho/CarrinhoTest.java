@@ -5,6 +5,7 @@ import org.junit.jupiter.api.TestTemplate;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -108,11 +109,12 @@ public class CarrinhoTest {
 
     @Test
     void leveTresPagueDoisComDoisProdutosNaoAplicaDesconto(){
-        Produto produto = produto("PRDTST-001", "20.00");
+        Promocao promocao = new LeveXPagueY("PRDTST-001", 3, 2);
+        Carrinho carrinho = new Carrinho(List.of(promocao));
 
-        carrinho.adicionarProduto(produto, 2);
+        carrinho.adicionarProduto(produto("PRDTST-001", "20.00"), 2);
 
-        assertThat(carrinho.total()).isEqualByComparingTo("20.00");
+        assertThat(carrinho.total()).isEqualByComparingTo("40.00");
     }
 
 }

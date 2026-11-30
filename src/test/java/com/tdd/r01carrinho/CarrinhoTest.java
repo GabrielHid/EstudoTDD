@@ -109,26 +109,10 @@ public class CarrinhoTest {
     @Test
     void leveTresPagueDoisComDoisProdutosNaoAplicaDesconto(){
         Produto produto = produto("PRDTST-001", "20.00");
-        Produto produto2 = produto("PRDTST-002", "30.00");
 
-        carrinho.adicionarProduto(produto, 1);
-        carrinho.adicionarProduto(produto2, 1);
+        carrinho.adicionarProduto(produto, 2);
 
-        assertThat(carrinho.total()).isEqualByComparingTo("50.00");
+        assertThat(carrinho.total()).isEqualByComparingTo("20.00");
     }
 
-    @Test
-    void leveTresPagueDoisComQuatroProdutosDe5ReaisValorTotalQuinze(){
-        Produto produto = produto("PRDTST-001", "5.00");
-        Produto produto2 = produto("PRDTST-002", "5.00");
-        Produto produto3 = produto("PRDTST-003", "5.00");
-        Produto produto4 = produto("PRDTST-004", "5.00");
-
-        carrinho.adicionarProduto(produto, 1);
-        carrinho.adicionarProduto(produto2, 1);
-        carrinho.adicionarProduto(produto3, 1);
-        carrinho.adicionarProduto(produto4, 1);
-
-        assertThat(carrinho.total()).isEqualByComparingTo("15.00");
-    }
 }

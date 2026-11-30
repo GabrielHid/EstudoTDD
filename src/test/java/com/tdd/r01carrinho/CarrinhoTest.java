@@ -136,4 +136,14 @@ public class CarrinhoTest {
 
         assertThat(carrinho.total()).isEqualByComparingTo("10.00");
     }
+
+    @Test
+    void leveCincoPagueTresComCincoUnidadesDe10ReaisResultaNoTotalDe30Reais(){
+        Promocao promocao = new  LeveXPagueY("PRDTST-001", 5, 3);
+        Carrinho carrinho = new Carrinho(List.of(promocao));
+
+        carrinho.adicionarProduto(produto("PRDTST-001", "10.00"), 5);
+
+        assertThat(carrinho.total()).isEqualByComparingTo("30.00");
+    }
 }

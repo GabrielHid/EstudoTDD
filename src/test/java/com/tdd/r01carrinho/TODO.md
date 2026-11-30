@@ -12,6 +12,7 @@
 -Leve 3 pague 2 com 2 unidades não aplica desconto - OK
 -Leve 3 pague 2 com 4 unidades de 5 dá 15 -> OK
 -Leve 3 pague 2 com 7 unidades de 2 dá 10 - OK
+-Leve 5 pague 3 com 5 unidades de 10 da 30
 -% de desconto negativo retorna exceção
 -% de desconto 101% lança exceção
 -carrinho com SKU de 120 e % de desconto no SKU de 50% não aplica desconto fixo

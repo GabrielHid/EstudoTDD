@@ -108,7 +108,7 @@ public class CarrinhoTest {
     }
 
     @Test
-    void leveTresPagueDoisComDoisProdutosNaoAplicaDesconto(){
+    void leveTresPagueDoisComDuasUnidadesNaoAplicaDesconto(){
         Promocao promocao = new LeveXPagueY("PRDTST-001", 3, 2);
         Carrinho carrinho = new Carrinho(List.of(promocao));
 

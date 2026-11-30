@@ -24,7 +24,7 @@ public class Carrinho {
         for(Map.Entry<Produto, Integer> item : produtos.entrySet()){
             BigDecimal subtotal =  item.getKey()
                                             .precoUnitario()
-                                            .multiply(BigDecimal.valueOf(item.getValue()));
+                                            .multiply(BigDecimal.valueOf(unidadesCobradas(item.getKey(), item.getValue())));
             total = total.add(subtotal);
         }
 
@@ -45,5 +45,18 @@ public class Carrinho {
         if(!removeu){
             throw new IllegalArgumentException("Produto não existe no carrinho");
         }
+    }
+
+    private int unidadesCobradas(Produto produto, int quantidade){
+        for(Promocao promocao : promocoes){
+            switch (promocao){
+                case LeveXPagueY(String sku, int leve, int pague) when sku.equals(produto.sku()) -> {
+                    return quantidade - (quantidade / leve);
+                }
+                case LeveXPagueY ignorada -> { }
+            }
+        }
+
+        return quantidade;
     }
 }

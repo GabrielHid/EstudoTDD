@@ -2,11 +2,21 @@ package com.tdd.r01carrinho;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Carrinho {
 
     private final Map<Produto, Integer> produtos = new HashMap<>();
+    private final List<Promocao> promocoes;
+
+    public Carrinho() {
+            this(List.of());
+    }
+
+    public Carrinho(List<Promocao> promocoes) {
+        this.promocoes = List.copyOf(promocoes);
+    }
 
     public BigDecimal total(){
         BigDecimal total = new BigDecimal("0.00");

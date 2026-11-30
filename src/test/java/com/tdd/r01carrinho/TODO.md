@@ -10,7 +10,7 @@
 -Preço negativo retorna exceção - OK
 -Preço 0 é aceito - OK
 -Leve 3 pague 2 com 2 unidades não aplica desconto - OK
--Leve 3 pague 2 com 4 unidades de 5 dá 15
+-Leve 3 pague 2 com 4 unidades de 5 dá 15 -> 
 -Leve 3 pague 2 com 7 unidades de 2 dá 10
 -% de desconto negativo retorna exceção
 -% de desconto 101% lança exceção

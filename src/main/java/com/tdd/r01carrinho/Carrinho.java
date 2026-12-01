@@ -51,7 +51,9 @@ public class Carrinho {
         for(Promocao promocao : promocoes){
             switch (promocao){
                 case LeveXPagueY(String sku, int leve, int pague) when sku.equals(produto.sku()) -> {
-                    return quantidade - (quantidade / leve);
+                    int grupos = quantidade / leve;
+                    int gratisPorGrupo = leve - pague;
+                    return quantidade - grupos * gratisPorGrupo;
                 }
                 case LeveXPagueY ignorada -> { }
             }

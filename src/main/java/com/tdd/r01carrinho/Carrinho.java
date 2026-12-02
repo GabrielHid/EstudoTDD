@@ -22,9 +22,7 @@ public class Carrinho {
         BigDecimal total = new BigDecimal("0.00");
 
         for(Map.Entry<Produto, Integer> item : produtos.entrySet()){
-            BigDecimal subtotal =  item.getKey()
-                                            .precoUnitario()
-                                            .multiply(BigDecimal.valueOf(unidadesCobradas(item.getKey(), item.getValue())));
+            BigDecimal subtotal =  calculaSubtotal(item.getKey(), item.getValue());
             total = total.add(subtotal);
         }
 
@@ -47,18 +45,21 @@ public class Carrinho {
         }
     }
 
-    private int unidadesCobradas(Produto produto, int quantidade){
+    private BigDecimal calculaSubtotal(Produto produto, int quantidade){
+        BigDecimal preco = produto.precoUnitario();
+
         for(Promocao promocao : promocoes){
             switch (promocao){
                 case LeveXPagueY(String sku, int leve, int pague) when sku.equals(produto.sku()) -> {
                     int grupos = quantidade / leve;
                     int gratisPorGrupo = leve - pague;
-                    return quantidade - grupos * gratisPorGrupo;
+                    int unidadesCobradas = quantidade - grupos * gratisPorGrupo;
+                    return preco.multiply(BigDecimal.valueOf(unidadesCobradas));
                 }
                 case LeveXPagueY ignorada -> { }
             }
         }
 
-        return quantidade;
+        return preco.multiply(BigDecimal.valueOf(quantidade));
     }
 }

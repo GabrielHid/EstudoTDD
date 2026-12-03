@@ -47,7 +47,6 @@ public class Carrinho {
 
     private BigDecimal calculaSubtotal(Produto produto, int quantidade){
         BigDecimal preco = produto.precoUnitario();
-
         BigDecimal subtotal = preco.multiply(BigDecimal.valueOf(quantidade));
 
         for(Promocao promocao : promocoes){

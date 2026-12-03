@@ -8,6 +8,10 @@ public record DescontoPercentual(String sku, BigDecimal percentual) implements P
         if(percentual.compareTo(BigDecimal.ZERO) < 0){
             throw new IllegalArgumentException("O percentual precisa ser maior ou igual a zero");
         }
+
+        if(percentual.compareTo(new BigDecimal("100")) > 0) {
+            throw new IllegalArgumentException("O percentual não pode ser maior que cem");
+        }
     }
 
 }

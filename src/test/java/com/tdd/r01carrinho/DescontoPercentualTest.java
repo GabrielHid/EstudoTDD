@@ -15,4 +15,10 @@ class DescontoPercentualTest {
                 .hasMessage("O percentual precisa ser maior ou igual a zero");
     }
 
+    @Test
+    void percentualDeDescontoMaiorQue100RetornaExcecao(){
+        assertThatThrownBy(() -> new DescontoPercentual("PRDTST-001", new BigDecimal("101")))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("O percentual não pode ser maior que cem");
+    }
 }

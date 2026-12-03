@@ -15,6 +15,8 @@
 -Leve 5 pague 3 com 5 unidades de 10 da 30 - OK
 -% de desconto negativo retorna exceção - OK
 -% de desconto maior que 100 lança exceção - OK
+-% de desconto 0 é aceito - OK
+-% de desconto 100 é aceito
 -carrinho com SKU de 120 e % de desconto no SKU de 50% não aplica desconto fixo
 -carrinho com SKU de 110 sem desconto aplica desconto fixo de 10 reais
 -10% em um SKU de R$50,00 da R$45,00 - OK

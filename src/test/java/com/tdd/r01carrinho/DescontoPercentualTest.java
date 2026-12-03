@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 
 class DescontoPercentualTest {
 
@@ -20,5 +20,11 @@ class DescontoPercentualTest {
         assertThatThrownBy(() -> new DescontoPercentual("PRDTST-001", new BigDecimal("101")))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("O percentual não pode ser maior que cem");
+    }
+
+    @Test
+    void percentualDeDesconto0Aceito(){
+        assertThatCode(() -> new DescontoPercentual("PRDTST-001", BigDecimal.ZERO))
+                .doesNotThrowAnyException();
     }
 }

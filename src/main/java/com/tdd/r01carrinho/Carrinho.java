@@ -1,7 +1,6 @@
 package com.tdd.r01carrinho;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,17 +48,20 @@ public class Carrinho {
     private BigDecimal calculaSubtotal(Produto produto, int quantidade){
         BigDecimal preco = produto.precoUnitario();
 
+        BigDecimal subtotal = preco.multiply(BigDecimal.valueOf(quantidade));
+
         for(Promocao promocao : promocoes){
             switch (promocao){
                 case LeveXPagueY(String sku, int leve, int pague) when sku.equals(produto.sku()) -> {
                     int grupos = quantidade / leve;
                     int gratisPorGrupo = leve - pague;
                     int unidadesCobradas = quantidade - grupos * gratisPorGrupo;
+
                     return preco.multiply(BigDecimal.valueOf(unidadesCobradas));
                 }
                 case LeveXPagueY ignorada -> { }
                 case DescontoPercentual(String sku, BigDecimal percentual) when sku.equals(produto.sku()) -> {
-                    BigDecimal subtotal = preco.multiply(BigDecimal.valueOf(quantidade));
+
                     BigDecimal percentualDecimal = percentual.divide(new BigDecimal("100.00"));
 
                     return subtotal.subtract(subtotal.multiply(percentualDecimal));
@@ -68,6 +70,6 @@ public class Carrinho {
             }
         }
 
-        return preco.multiply(BigDecimal.valueOf(quantidade));
+        return subtotal;
     }
 }

@@ -13,11 +13,11 @@
 -Leve 3 pague 2 com 4 unidades de 5 dá 15 -> OK
 -Leve 3 pague 2 com 7 unidades de 2 dá 10 - OK
 -Leve 5 pague 3 com 5 unidades de 10 da 30 - OK
--% de desconto negativo retorna exceção
+-% de desconto negativo retorna exceção - OK
 -% de desconto 101% lança exceção
 -carrinho com SKU de 120 e % de desconto no SKU de 50% não aplica desconto fixo
 -carrinho com SKU de 110 sem desconto aplica desconto fixo de 10 reais
--10% em um SKU de R$50,00 da R$45,00
+-10% em um SKU de R$50,00 da R$45,00 - OK
 -Subtotal de 99,99 e totoak 99,99. Não aplica o desconto
 -Subtotal de 100, total de 90. Aplica, porque o enunciado diz > ou igual
 -Subtotal de 150 total 140, aplica.

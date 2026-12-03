@@ -27,4 +27,10 @@ class DescontoPercentualTest {
         assertThatCode(() -> new DescontoPercentual("PRDTST-001", BigDecimal.ZERO))
                 .doesNotThrowAnyException();
     }
+
+    @Test
+    void percentualDeDesconto100Aceito(){
+        assertThatCode(() -> new DescontoPercentual("PRDTST-001", new BigDecimal("100")))
+                .doesNotThrowAnyException();
+    }
 }

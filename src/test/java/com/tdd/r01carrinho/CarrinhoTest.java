@@ -1,18 +1,14 @@
 package com.tdd.r01carrinho;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestTemplate;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.when;
 
-public class CarrinhoTest {
+class CarrinhoTest {
 
     private final Carrinho carrinho = new Carrinho();
 

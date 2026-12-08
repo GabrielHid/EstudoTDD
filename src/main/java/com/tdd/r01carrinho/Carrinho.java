@@ -52,28 +52,24 @@ public class Carrinho {
         BigDecimal menorSubtotal = subtotal;
 
         for(Promocao promocao : promocoes){
-            switch (promocao){
+            BigDecimal subtotalComPromocao = switch (promocao){
                 case LeveXPagueY(String sku, int leve, int pague) when sku.equals(produto.sku()) -> {
                     int grupos = quantidade / leve;
                     int gratisPorGrupo = leve - pague;
                     int unidadesCobradas = quantidade - grupos * gratisPorGrupo;
 
-                    BigDecimal subTotalComDesconto = preco.multiply(BigDecimal.valueOf(unidadesCobradas));
-                    if(subTotalComDesconto.compareTo(menorSubtotal) < 0){
-                        menorSubtotal = subTotalComDesconto;
-                    }
+                   yield preco.multiply(BigDecimal.valueOf(unidadesCobradas));
                 }
-                case LeveXPagueY ignorada -> { }
+                case LeveXPagueY ignorada -> subtotal;
                 case DescontoPercentual(String sku, BigDecimal percentual) when sku.equals(produto.sku()) -> {
                     BigDecimal percentualDecimal = percentual.divide(new BigDecimal("100.00"));
-                    BigDecimal subtotalComDesconto = subtotal.subtract(subtotal.multiply(percentualDecimal));
 
-                    if(subtotalComDesconto.compareTo(menorSubtotal) < 0){
-                        menorSubtotal = subtotalComDesconto;
-                    }
+                    yield subtotal.subtract(subtotal.multiply(percentualDecimal));
                 }
-                case DescontoPercentual ignorada -> { }
-            }
+                case DescontoPercentual ignorada -> subtotal;
+            };
+
+            menorSubtotal = menorSubtotal.min(subtotalComPromocao);
         }
 
         return menorSubtotal;

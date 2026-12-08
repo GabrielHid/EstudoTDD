@@ -163,4 +163,15 @@ class CarrinhoTest {
 
         assertThat(carrinho.total()).isEqualByComparingTo("80.00");
     }
+
+    @Test
+    void descontoLeve3ePague2e50PorCentoNoMesmoSkuValeOMaiorDesconto(){
+        DescontoPercentual descontoPercentual =  new DescontoPercentual("PRDTST-001", new BigDecimal("50.00"));
+        LeveXPagueY leveXPagueY = new LeveXPagueY("PRDTST-001", 3, 2);
+
+        Carrinho carrinho1 =  new Carrinho(List.of(leveXPagueY,  descontoPercentual));
+        carrinho1.adicionarProduto(produto("PRDTST-001", "10.00"), 3);
+
+        assertThat(carrinho1.total()).isEqualByComparingTo("15.00");
+    }
 }

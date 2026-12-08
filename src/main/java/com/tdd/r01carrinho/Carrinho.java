@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class Carrinho {
@@ -27,12 +28,19 @@ public class Carrinho {
             total = total.add(subtotal);
         }
 
-        if(promocoes.size() == 1 &&
-           promocoes.get(0) instanceof DescontoFixo &&
-           ((DescontoFixo) promocoes.get(0)).valorMinimo().compareTo(total) <= 0) {
-            return total.subtract(((DescontoFixo) promocoes.get(0)).desconto());
-        }
-        return total;
+        return calculaTotal(total);
+    }
+
+    private BigDecimal calculaTotal(BigDecimal total) {
+        Optional<DescontoFixo> descontoFixo = promocoes.stream()
+                .filter(DescontoFixo.class::isInstance)
+                .map(DescontoFixo.class::cast)
+                .findFirst();
+
+        return descontoFixo
+                .filter(d -> total.compareTo(d.valorMinimo()) >= 0)
+                .map(d -> total.subtract(d.desconto()))
+                .orElse(total);
     }
 
     public void adicionarProduto(Produto produto, int quantidade){

@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Carrinho {
 
@@ -48,6 +49,7 @@ public class Carrinho {
     private BigDecimal calculaSubtotal(Produto produto, int quantidade){
         BigDecimal preco = produto.precoUnitario();
         BigDecimal subtotal = preco.multiply(BigDecimal.valueOf(quantidade));
+        BigDecimal menorSubtotal = subtotal;
 
         for(Promocao promocao : promocoes){
             switch (promocao){
@@ -60,15 +62,19 @@ public class Carrinho {
                 }
                 case LeveXPagueY ignorada -> { }
                 case DescontoPercentual(String sku, BigDecimal percentual) when sku.equals(produto.sku()) -> {
-
                     BigDecimal percentualDecimal = percentual.divide(new BigDecimal("100.00"));
 
-                    return subtotal.subtract(subtotal.multiply(percentualDecimal));
+                    BigDecimal subtotalComDesconto = subtotal.subtract(subtotal.multiply(percentualDecimal));
+
+                    if(subtotalComDesconto.compareTo(menorSubtotal) < 0){
+                        menorSubtotal = subtotalComDesconto;
+                    }
+
                 }
                 case DescontoPercentual ignorada -> { }
             }
         }
 
-        return subtotal;
+        return menorSubtotal;
     }
 }

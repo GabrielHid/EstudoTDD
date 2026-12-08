@@ -23,7 +23,7 @@
 -Subtotal de 99,99 e totoak 99,99. Não aplica o desconto
 -Subtotal de 100, total de 90. Aplica, porque o enunciado diz > ou igual
 -Subtotal de 150 total 140, aplica.
--Promoção de 10 e de 20 para o mesmo SKU vale a de 20
+-Promoção de 10% e de 20% para o mesmo SKU vale a de 20%
 -carrinho com total de 5,00 com desconto fixo de 10,00 dá total de 0
 -10,135 é arredondado para 10,14
 -10,125 é arredondado para 10,12

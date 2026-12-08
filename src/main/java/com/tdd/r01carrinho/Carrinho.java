@@ -58,18 +58,19 @@ public class Carrinho {
                     int gratisPorGrupo = leve - pague;
                     int unidadesCobradas = quantidade - grupos * gratisPorGrupo;
 
-                    return preco.multiply(BigDecimal.valueOf(unidadesCobradas));
+                    BigDecimal subTotalComDesconto = preco.multiply(BigDecimal.valueOf(unidadesCobradas));
+                    if(subTotalComDesconto.compareTo(menorSubtotal) < 0){
+                        menorSubtotal = subTotalComDesconto;
+                    }
                 }
                 case LeveXPagueY ignorada -> { }
                 case DescontoPercentual(String sku, BigDecimal percentual) when sku.equals(produto.sku()) -> {
                     BigDecimal percentualDecimal = percentual.divide(new BigDecimal("100.00"));
-
                     BigDecimal subtotalComDesconto = subtotal.subtract(subtotal.multiply(percentualDecimal));
 
                     if(subtotalComDesconto.compareTo(menorSubtotal) < 0){
                         menorSubtotal = subtotalComDesconto;
                     }
-
                 }
                 case DescontoPercentual ignorada -> { }
             }

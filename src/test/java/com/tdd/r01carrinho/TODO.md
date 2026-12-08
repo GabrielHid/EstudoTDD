@@ -17,7 +17,7 @@
 -% de desconto maior que 100 lança exceção - OK
 -% de desconto 0 é aceito - OK
 -% de desconto 100 é aceito - OK
--carrinho com SKU de 120 e percentual de desconto 50 não aplica desconto fixo
+-carrinho com SKU de 120 e percentual de desconto 50 não aplica desconto fixo 
 -carrinho com SKU de 110 sem desconto aplica desconto fixo de 10 reais
 -10% em um SKU de R$50,00 da R$45,00 - OK 
 -Leve 3 pague 2 e 50% no mesmo SKU não acumulam, vale o maior desconto - OK

@@ -27,6 +27,11 @@ public class Carrinho {
             total = total.add(subtotal);
         }
 
+        if(promocoes.size() == 1 &&
+           promocoes.get(0) instanceof DescontoFixo &&
+           ((DescontoFixo) promocoes.get(0)).valorMinimo().compareTo(total) <= 0) {
+            return total.subtract(((DescontoFixo) promocoes.get(0)).desconto());
+        }
         return total;
     }
 
@@ -67,6 +72,7 @@ public class Carrinho {
                     yield subtotal.subtract(subtotal.multiply(percentualDecimal));
                 }
                 case DescontoPercentual ignorada -> subtotal;
+                case DescontoFixo ignorada -> subtotal;
             };
 
             menorSubtotal = menorSubtotal.min(subtotalComPromocao);

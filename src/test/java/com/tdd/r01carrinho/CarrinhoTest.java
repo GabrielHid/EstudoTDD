@@ -16,6 +16,10 @@ class CarrinhoTest {
         return new Produto(sku, "Produto " + sku, new BigDecimal(preco));
     }
 
+    private static DescontoFixo descontoFixo(String valorMinimo, String desconto){
+        return new DescontoFixo(new BigDecimal(valorMinimo), new BigDecimal(desconto));
+    }
+
     @Test
     void carrinhoVazioTemTotalZero(){
         BigDecimal total = carrinho.total();
@@ -177,9 +181,7 @@ class CarrinhoTest {
 
     @Test
     void carrinhoComSkuDe110SemDescontoAplicaDescontoFixoDe10Reais(){
-        DescontoFixo descontoFixo = new DescontoFixo(new BigDecimal("100.00"), new BigDecimal("10.00"));
-
-        Carrinho carrinho = new Carrinho(List.of(descontoFixo));
+        Carrinho carrinho = new Carrinho(List.of(descontoFixo("100.00", "10.00")));
         carrinho.adicionarProduto(produto("PRDTST-001", "110.00"), 1);
 
         assertThat(carrinho.total()).isEqualByComparingTo("100.00");
@@ -187,9 +189,7 @@ class CarrinhoTest {
 
     @Test
     void subtotalDe99e99CentavosNaoAplicaDescontoFixo(){
-        DescontoFixo descontoFixo = new DescontoFixo(new BigDecimal("100.00"), new BigDecimal("10.00"));
-
-        Carrinho carrinho = new Carrinho(List.of(descontoFixo));
+        Carrinho carrinho = new Carrinho(List.of(descontoFixo("100.00", "10.00")));
         carrinho.adicionarProduto(produto("PRDTST-001", "99.99"), 1);
 
         assertThat(carrinho.total()).isEqualByComparingTo("99.99");

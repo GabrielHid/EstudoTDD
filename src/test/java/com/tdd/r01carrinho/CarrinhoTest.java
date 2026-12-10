@@ -184,4 +184,14 @@ class CarrinhoTest {
 
         assertThat(carrinho.total()).isEqualByComparingTo("100.00");
     }
+
+    @Test
+    void subtotalDe99e99CentavosNaoAplicaDescontoFixo(){
+        DescontoFixo descontoFixo = new DescontoFixo(new BigDecimal("100.00"), new BigDecimal("10.00"));
+
+        Carrinho carrinho = new Carrinho(List.of(descontoFixo));
+        carrinho.adicionarProduto(produto("PRDTST-001", "99.99"), 1);
+
+        assertThat(carrinho.total()).isEqualByComparingTo("99.99");
+    }
 }

@@ -5,8 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 
 class CarrinhoTest {
 
@@ -201,5 +200,15 @@ class CarrinhoTest {
         carrinho.adicionarProduto(produto("PRDTST-001", "100.00"), 1);
 
         assertThat(carrinho.total()).isEqualByComparingTo("90.00");
+    }
+
+    @Test
+    void carrinhoComSkuDe120ReaisEDescontoPercentualDe50NaoAplicaDescontoFixo(){
+        DescontoPercentual descontoPercentual =  new DescontoPercentual("PRDTST-001", new BigDecimal("50.00"));
+
+        Carrinho carrinho = new Carrinho(List.of(descontoPercentual, descontoFixo("100.00", "10.00")));
+        carrinho.adicionarProduto(produto("PRDTST-001", "120.00"), 1);
+
+        assertThat(carrinho.total()).isEqualByComparingTo("60.00");
     }
 }

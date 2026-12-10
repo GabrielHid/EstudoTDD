@@ -39,7 +39,7 @@ public class Carrinho {
 
         return descontoFixo
                 .filter(d -> total.compareTo(d.valorMinimo()) >= 0)
-                .map(d -> total.subtract(d.desconto()))
+                .map(d -> total.subtract(d.desconto()).max(BigDecimal.ZERO))
                 .orElse(total);
     }
 

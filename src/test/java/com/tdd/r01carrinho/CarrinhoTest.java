@@ -211,4 +211,12 @@ class CarrinhoTest {
 
         assertThat(carrinho.total()).isEqualByComparingTo("60.00");
     }
+
+    @Test
+    void carrinhoComSkuDe5ReaisEDescontoFixoDe10ReaisResultaNoTotalDe0(){
+        Carrinho carrinho = new Carrinho(List.of(descontoFixo("5.00", "10.00")));
+        carrinho.adicionarProduto(produto("PRDTST-001", "5.00"), 1);
+
+        assertThat(carrinho.total()).isEqualByComparingTo("0.00");
+    }
 }
